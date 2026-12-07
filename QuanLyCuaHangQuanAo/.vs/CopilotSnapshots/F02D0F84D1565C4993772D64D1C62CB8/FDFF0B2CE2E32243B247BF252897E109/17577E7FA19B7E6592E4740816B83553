@@ -1,0 +1,88 @@
+﻿using System.IO;
+using System.Windows;
+using DataAccessLayer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Repositories.Implementations;
+using Repositories.Interfaces;
+using Services.Implementations;
+using Services.Interfaces;
+using WPFApp.Helpers;
+using WPFApp.ViewModels;
+using WPFApp.Views;
+
+namespace WPFApp
+{
+    public partial class App : Application
+    {
+        public IServiceProvider Services { get; private set; } = null!;
+
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            try
+            {
+                var configuration = new ConfigurationBuilder()
+                    .SetBasePath(Directory.GetCurrentDirectory())
+                    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                    .Build();
+
+                var services = new ServiceCollection();
+                ConfigureServices(services, configuration);
+
+                Services = services.BuildServiceProvider();
+                ServiceLocator.Provider = Services;
+
+                var loginWindow = Services.GetRequiredService<LoginView>();
+                Current.MainWindow = loginWindow;
+                loginWindow.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khởi động: {ex.Message}\n\n{ex.InnerException?.Message}", "Error");
+                this.Shutdown();
+            }
+        }
+
+        private static void ConfigureServices(IServiceCollection services, IConfiguration configuration)
+        {
+            var connectionString = configuration.GetConnectionString("DefaultConnection");
+
+            // ---------- DataAccessLayer ----------
+            services.AddDbContext<ClothingStoreContext>(options =>
+                options.UseSqlServer(connectionString), ServiceLifetime.Scoped);
+
+            // ---------- Repositories ----------
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            // ---------- Services ----------
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<ICategoryService, CategoryService>();
+            services.AddScoped<ISupplierService, SupplierService>();
+            services.AddScoped<ICustomerService, CustomerService>();
+            services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped<IImportService, ImportService>();
+            services.AddScoped<IReportService, ReportService>();
+
+            // ---------- ViewModels ----------
+            services.AddTransient<LoginViewModel>();
+            services.AddTransient<MainViewModel>();
+            services.AddTransient<DashboardViewModel>();
+            services.AddTransient<ProductViewModel>();
+            services.AddTransient<CategoryViewModel>();
+            services.AddTransient<SupplierViewModel>();
+            services.AddTransient<CustomerViewModel>();
+            services.AddTransient<OrderViewModel>();
+            services.AddTransient<ImportViewModel>();
+            services.AddTransient<ReportViewModel>();
+            services.AddTransient<UserManagementViewModel>();
+
+            // ---------- Views (Window) ----------
+            services.AddTransient<LoginView>();
+            services.AddTransient<MainView>();
+        }
+    }
+}

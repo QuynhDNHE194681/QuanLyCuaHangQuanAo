@@ -1,0 +1,17 @@
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\bin\Debug\net8.0-windows\Services.deps.json
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\bin\Debug\net8.0-windows\Services.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\bin\Debug\net8.0-windows\Services.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\bin\Debug\net8.0-windows\DataAccessLayer.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\bin\Debug\net8.0-windows\Repositories.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\bin\Debug\net8.0-windows\Repositories.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\bin\Debug\net8.0-windows\DataAccessLayer.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\Services.csproj.AssemblyReference.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\Services.GeneratedMSBuildEditorConfig.editorconfig
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\Services.AssemblyInfoInputs.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\Services.AssemblyInfo.cs
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\Services.csproj.CoreCompileInputs.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\Services.csproj.Up2Date
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\Services.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\refint\Services.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\Services.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Services\obj\Debug\net8.0-windows\ref\Services.dll

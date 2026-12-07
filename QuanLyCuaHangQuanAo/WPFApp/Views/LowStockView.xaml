@@ -1,0 +1,61 @@
+﻿<UserControl x:Class="WPFApp.Views.LowStockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="24">
+        <TextBlock Text="Sản phẩm sắp hết hàng" Style="{StaticResource PageTitle}"/>
+
+        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="SỐ BIẾN THỂ SẮP HẾT HÀNG" Style="{StaticResource LabelText}"/>
+                    <TextBlock Text="{Binding TotalLowStockVariants}" FontSize="22" FontWeight="Bold"
+                               Foreground="{StaticResource DangerBrush}" Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="SỐ SẢN PHẨM BỊ ẢNH HƯỞNG" Style="{StaticResource LabelText}"/>
+                    <TextBlock Text="{Binding TotalAffectedProducts}" FontSize="22" FontWeight="Bold"
+                               Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal">
+                    <TextBlock Text="Ngưỡng cảnh báo:" VerticalAlignment="Center" Margin="0,0,8,0"
+                               Foreground="{StaticResource TextMutedBrush}"/>
+                    <TextBox Text="{Binding Threshold, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource TextBoxStyle}" Width="50" Margin="0,0,10,0"/>
+                    <Button Content="Làm mới" Style="{StaticResource PrimaryButton}" Command="{Binding RefreshCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid ItemsSource="{Binding Items}" Style="{StaticResource DataGridStyle}" MaxHeight="440">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã SP" Binding="{Binding ProductCode}" Width="90"/>
+                    <DataGridTextColumn Header="Tên sản phẩm" Binding="{Binding ProductName}" Width="*"/>
+                    <DataGridTextColumn Header="Danh mục" Binding="{Binding CategoryName}" Width="130"/>
+                    <DataGridTextColumn Header="Size" Binding="{Binding Size}" Width="70"/>
+                    <DataGridTextColumn Header="Màu" Binding="{Binding Color}" Width="110"/>
+                    <DataGridTextColumn Header="Tồn kho" Binding="{Binding Quantity}" Width="80">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <TextBlock Text="Không có biến thể nào sắp hết hàng."
+                   Visibility="{Binding HasNoItems, Converter={StaticResource BoolToVis}}"
+                   Margin="0,16,0,0" Foreground="{StaticResource TextMutedBrush}"/>
+    </StackPanel>
+</UserControl>

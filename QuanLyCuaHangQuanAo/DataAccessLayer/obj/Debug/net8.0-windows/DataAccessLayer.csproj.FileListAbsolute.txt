@@ -1,0 +1,14 @@
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\bin\Debug\net8.0-windows\DataAccessLayer.deps.json
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\bin\Debug\net8.0-windows\DataAccessLayer.runtimeconfig.json
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\bin\Debug\net8.0-windows\DataAccessLayer.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\bin\Debug\net8.0-windows\DataAccessLayer.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\DataAccessLayer.csproj.AssemblyReference.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\DataAccessLayer.GeneratedMSBuildEditorConfig.editorconfig
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\DataAccessLayer.AssemblyInfoInputs.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\DataAccessLayer.AssemblyInfo.cs
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\DataAccessLayer.csproj.CoreCompileInputs.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\DataAccessLayer.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\refint\DataAccessLayer.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\DataAccessLayer.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\DataAccessLayer.genruntimeconfig.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\DataAccessLayer\obj\Debug\net8.0-windows\ref\DataAccessLayer.dll

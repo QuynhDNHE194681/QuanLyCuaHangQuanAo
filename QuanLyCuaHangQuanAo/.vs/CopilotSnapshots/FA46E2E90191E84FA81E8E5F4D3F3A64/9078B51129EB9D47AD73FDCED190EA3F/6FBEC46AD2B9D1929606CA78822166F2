@@ -1,0 +1,23 @@
+﻿using System.Windows;
+using System.Windows.Controls;
+using WPFApp.ViewModels;
+
+namespace WPFApp.Views
+{
+    public partial class UserManagementView : UserControl
+    {
+        private readonly UserManagementViewModel _viewModel;
+
+        public UserManagementView(UserManagementViewModel viewModel)
+        {
+            InitializeComponent();
+            _viewModel = viewModel;
+            DataContext = viewModel;
+        }
+
+        private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
+        {
+            _viewModel.Password = PasswordBox.Password;
+        }
+    }
+}

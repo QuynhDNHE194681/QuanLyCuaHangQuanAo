@@ -1,0 +1,76 @@
+﻿using System.Windows.Input;
+using WPFApp.Helpers;
+
+namespace WPFApp.ViewModels
+{
+    /// <summary>
+    /// ViewModel của Shell chính: điều hướng giữa các module (Dashboard, Sản phẩm, Đơn hàng...).
+    /// CurrentView được bind vào ContentControl trong MainView.xaml, DataTemplate sẽ tự chọn
+    /// UserControl tương ứng theo kiểu ViewModel (mẫu Navigation trong MVVM thuần).
+    /// </summary>
+    public class MainViewModel : ViewModelBase
+    {
+        private readonly IServiceProvider _provider;
+
+        public event Action? LogoutSucceeded;
+
+        private object? _currentView;
+        public object? CurrentView
+        {
+            get => _currentView;
+            set => SetProperty(ref _currentView, value);
+        }
+
+        private string _currentModuleName = "Tổng quan";
+        public string CurrentModuleName
+        {
+            get => _currentModuleName;
+            set => SetProperty(ref _currentModuleName, value);
+        }
+
+        public string CurrentUserDisplay => $"{CurrentSession.CurrentUser?.FullName} ({RoleDisplay(CurrentSession.CurrentUser?.Role)})";
+        public bool IsAdmin => CurrentSession.IsAdmin;
+
+        public ICommand NavigateDashboardCommand { get; }
+        public ICommand NavigateProductCommand { get; }
+        public ICommand NavigateCategoryCommand { get; }
+        public ICommand NavigateSupplierCommand { get; }
+        public ICommand NavigateCustomerCommand { get; }
+        public ICommand NavigateOrderCommand { get; }
+        public ICommand NavigateImportCommand { get; }
+        public ICommand NavigateReportCommand { get; }
+        public ICommand NavigateUserManagementCommand { get; }
+        public ICommand LogoutCommand { get; }
+
+        public MainViewModel(IServiceProvider provider)
+        {
+            _provider = provider;
+
+            NavigateDashboardCommand = new RelayCommand(() => Navigate<DashboardViewModel>("Tổng quan"));
+            NavigateProductCommand = new RelayCommand(() => Navigate<ProductViewModel>("Quản lý sản phẩm"));
+            NavigateCategoryCommand = new RelayCommand(() => Navigate<CategoryViewModel>("Quản lý danh mục"));
+            NavigateSupplierCommand = new RelayCommand(() => Navigate<SupplierViewModel>("Quản lý nhà cung cấp"));
+            NavigateCustomerCommand = new RelayCommand(() => Navigate<CustomerViewModel>("Quản lý khách hàng"));
+            NavigateOrderCommand = new RelayCommand(() => Navigate<OrderViewModel>("Bán hàng"));
+            NavigateImportCommand = new RelayCommand(() => Navigate<ImportViewModel>("Nhập hàng"));
+            NavigateReportCommand = new RelayCommand(() => Navigate<ReportViewModel>("Báo cáo thống kê"));
+            NavigateUserManagementCommand = new RelayCommand(() => Navigate<UserManagementViewModel>("Quản lý tài khoản"));
+            LogoutCommand = new RelayCommand(Logout);
+
+            Navigate<DashboardViewModel>("Tổng quan");
+        }
+
+        private void Navigate<TViewModel>(string moduleName) where TViewModel : class
+        {
+            CurrentView = _provider.GetService(typeof(TViewModel));
+            CurrentModuleName = moduleName;
+        }
+
+        private static string RoleDisplay(string? role) => role switch
+        {
+            "Admin" => "Quản trị viên",
+            "QuanLy" => "Quản lý",
+            _ => "Nhân viên"
+        };
+    }
+}

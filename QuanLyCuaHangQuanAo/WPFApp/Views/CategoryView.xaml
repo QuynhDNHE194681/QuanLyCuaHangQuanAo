@@ -1,0 +1,73 @@
+<UserControl x:Class="WPFApp.Views.CategoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Danh sách + Tìm kiếm -->
+        <DockPanel Grid.Column="0">
+            <TextBlock DockPanel.Dock="Top" Text="Quản lý danh mục sản phẩm" Style="{StaticResource PageTitle}"/>
+
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" Style="{StaticResource TextBoxStyle}" Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}"
+                         Tag="Tìm theo tên danh mục..." />
+                <Button Grid.Column="1" Content="Tìm kiếm" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Command="{Binding SearchCommand}"/>
+            </Grid>
+
+            <DataGrid ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" Style="{StaticResource DataGridStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã" Binding="{Binding CategoryId}" Width="60"/>
+                    <DataGridTextColumn Header="Tên danh mục" Binding="{Binding CategoryName}" Width="*"/>
+                    <DataGridTextColumn Header="Mô tả" Binding="{Binding Description}" Width="2*"/>
+                    <DataGridCheckBoxColumn Header="Hoạt động" Binding="{Binding IsActive}" Width="90"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- Form Thêm/Sửa (chỉ Quản lý trở lên) -->
+        <Border Grid.Column="2" Style="{StaticResource CardBorder}" VerticalAlignment="Top"
+                Visibility="{Binding CanEdit, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <TextBlock Text="Thông tin danh mục" FontWeight="Bold" FontSize="16" Margin="0,0,0,16"/>
+
+                <TextBlock Text="Tên danh mục *" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding CategoryName, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+
+                <TextBlock Text="Mô tả" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                         Height="70" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,4,0,12"/>
+
+                <CheckBox Content="Đang hoạt động" IsChecked="{Binding IsActive}" Margin="0,0,0,16"/>
+
+                <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                <UniformGrid Columns="2" Rows="2">
+                    <Button Content="Thêm mới" Style="{StaticResource PrimaryButton}" Height="35" Margin="0,0,4,6" Command="{Binding AddNewCommand}"/>
+                    <Button Content="Lưu" Style="{StaticResource PrimaryButton}" Height="35" Margin="4,0,0,6" Command="{Binding SaveCommand}"/>
+                    <Button Content="Huỷ" Style="{StaticResource PrimaryButton}" Height="35" Margin="0,0,4,0" Command="{Binding CancelCommand}"/>
+                    <Button Content="Xoá danh mục" Style="{StaticResource DangerButton}" Height="35" Margin="4,0,0,0" Command="{Binding DeleteCommand}"/>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" Style="{StaticResource CardBorder}" VerticalAlignment="Top"
+                Visibility="{Binding CanEdit, Converter={StaticResource InverseBoolToVis}}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                <TextBlock Text="👁" FontSize="36" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                <TextBlock Text="Chế độ xem" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                <TextBlock Text="Nhân viên chỉ được xem danh mục. 
+                           Liên hệ Quản lý để chỉnh sửa."
+                           TextWrapping="Wrap" TextAlignment="Center" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="13" Margin="0,10,0,0" MaxWidth="260"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

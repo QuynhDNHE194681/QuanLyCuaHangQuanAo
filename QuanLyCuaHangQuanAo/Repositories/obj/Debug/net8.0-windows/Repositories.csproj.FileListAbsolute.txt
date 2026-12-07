@@ -1,0 +1,15 @@
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\bin\Debug\net8.0-windows\Repositories.deps.json
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\bin\Debug\net8.0-windows\Repositories.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\bin\Debug\net8.0-windows\Repositories.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\bin\Debug\net8.0-windows\DataAccessLayer.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\bin\Debug\net8.0-windows\DataAccessLayer.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\Repositories.csproj.AssemblyReference.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\Repositories.GeneratedMSBuildEditorConfig.editorconfig
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\Repositories.AssemblyInfoInputs.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\Repositories.AssemblyInfo.cs
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\Repositories.csproj.CoreCompileInputs.cache
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\Reposito.787EC4B2.Up2Date
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\Repositories.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\refint\Repositories.dll
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\Repositories.pdb
+D:\2026\SU26\PRN212\Project\GROUP PROJECT\QuanLyCuaHangQuanAo\QuanLyCuaHangQuanAo\Repositories\obj\Debug\net8.0-windows\ref\Repositories.dll

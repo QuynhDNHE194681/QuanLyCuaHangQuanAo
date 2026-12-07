@@ -1,0 +1,14 @@
+﻿using System.Windows.Controls;
+using WPFApp.ViewModels;
+
+namespace WPFApp.Views
+{
+    public partial class CustomerView : UserControl
+    {
+        public CustomerView(CustomerViewModel viewModel)
+        {
+            InitializeComponent();
+            DataContext = viewModel;
+        }
+    }
+}

@@ -1,0 +1,148 @@
+<UserControl x:Class="WPFApp.Views.ProductView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="1.2*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ DANH SÁCH + TÌM KIẾM ============ -->
+        <DockPanel Grid.Column="0">
+            <TextBlock DockPanel.Dock="Top" Text="Quản lý sản phẩm" Style="{StaticResource PageTitle}"/>
+
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" Style="{StaticResource TextBoxStyle}" Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}"/>
+                <ComboBox Grid.Column="1" Style="{StaticResource ComboBoxStyle}" Margin="8,0,0,0"
+                          ItemsSource="{Binding Categories}" DisplayMemberPath="CategoryName"
+                          SelectedItem="{Binding FilterCategory}"/>
+                <Button Grid.Column="2" Content="Tìm kiếm" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" Command="{Binding SearchCommand}"/>
+            </Grid>
+
+            <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" Style="{StaticResource DataGridStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã SP" Binding="{Binding ProductCode}" Width="80"/>
+                    <DataGridTextColumn Header="Tên sản phẩm" Binding="{Binding ProductName}" Width="*"/>
+                    <DataGridTextColumn Header="Danh mục" Binding="{Binding Category.CategoryName}" Width="110"/>
+                    <DataGridTextColumn Header="Giá bán" Binding="{Binding SalePrice, Converter={StaticResource CurrencyConv}}" Width="100"/>
+                    <DataGridCheckBoxColumn Header="Hoạt động" Binding="{Binding IsActive}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <!-- ============ FORM THÊM/SỬA (chỉ Quản lý trở lên) ============ -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding CanEdit, Converter={StaticResource BoolToVis}}">
+            <Border Style="{StaticResource CardBorder}" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Thông tin sản phẩm" FontWeight="Bold" FontSize="16" Margin="0,0,0,16"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Mã SP *" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding ProductCode, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Trạng thái" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                            <CheckBox Content="Đang kinh doanh" IsChecked="{Binding IsActive}" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Tên sản phẩm *" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding ProductName, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+
+                    <TextBlock Text="Danh mục *" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                    <ComboBox Style="{StaticResource ComboBoxStyle}" ItemsSource="{Binding Categories}" DisplayMemberPath="CategoryName"
+                          SelectedItem="{Binding SelectedCategoryForm}" Margin="0,4,0,12"/>
+
+                    <TextBlock Text="Nhà cung cấp" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                    <ComboBox Style="{StaticResource ComboBoxStyle}" ItemsSource="{Binding Suppliers}" DisplayMemberPath="SupplierName"
+                          SelectedItem="{Binding SelectedSupplierForm}" Margin="0,4,0,12"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Giá nhập" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding ImportPrice, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Giá bán *" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                            <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding SalePrice, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,12"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Mô tả" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/>
+                    <TextBox Style="{StaticResource TextBoxStyle}" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                         Height="55" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,4,0,16"/>
+
+                    <!-- ============ BIẾN THỂ SIZE / MÀU / TỒN KHO ============ -->
+                    <TextBlock Text="Biến thể (Size / Màu / Tồn kho)" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <DataGrid ItemsSource="{Binding Variants}" Style="{StaticResource DataGridStyle}" Height="140" AutoGenerateColumns="False" IsReadOnly="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Size" Binding="{Binding Size}" Width="60"/>
+                            <DataGridTextColumn Header="Màu" Binding="{Binding Color}" Width="80"/>
+                            <DataGridTextColumn Header="Tồn kho" Binding="{Binding Quantity}" Width="70"/>
+                            <DataGridTemplateColumn Width="40">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="✕" Foreground="{StaticResource DangerBrush}" Background="Transparent" BorderThickness="0"
+                                            Command="{Binding DataContext.RemoveVariantCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Style="{StaticResource TextBoxStyle}" Margin="0,0,4,0" Text="{Binding NewSize, UpdateSourceTrigger=PropertyChanged}" Tag="Size"/>
+                        <TextBox Grid.Column="1" Style="{StaticResource TextBoxStyle}" Margin="0,0,4,0" Text="{Binding NewColor, UpdateSourceTrigger=PropertyChanged}" Tag="Màu"/>
+                        <TextBox Grid.Column="2" Style="{StaticResource TextBoxStyle}" Margin="0,0,4,0" Text="{Binding NewQuantity, UpdateSourceTrigger=PropertyChanged}" Tag="SL"/>
+                        <Button Grid.Column="3" Content="+ Thêm" Style="{StaticResource PrimaryButton}" Command="{Binding AddVariantCommand}"/>
+                    </Grid>
+
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" Margin="0,16,0,12"/>
+
+                    <UniformGrid Columns="2" Rows="2">
+                        <Button Content="Thêm mới" Style="{StaticResource PrimaryButton}" Height="35" Margin="0,0,4,6" Command="{Binding AddNewCommand}"/>
+                        <Button Content="Lưu" Style="{StaticResource PrimaryButton}" Height="35" Margin="4,0,0,6" Command="{Binding SaveCommand}"/>
+                        <Button Content="Huỷ" Style="{StaticResource PrimaryButton}" Height="35" Margin="0,0,4,0" Command="{Binding CancelCommand}"/>
+                        <Button Content="Xoá sản phẩm" Style="{StaticResource DangerButton}" Height="35" Margin="4,0,0,0" Command="{Binding DeleteCommand}"/>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+
+        <Border Grid.Column="2" Style="{StaticResource CardBorder}" VerticalAlignment="Top"
+                Visibility="{Binding CanEdit, Converter={StaticResource InverseBoolToVis}}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                <TextBlock Text="👁" FontSize="36" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                <TextBlock Text="Chế độ xem" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+                <TextBlock Text="Nhân viên chỉ được xem danh sách sản phẩm. Liên hệ Quản lý để thêm hoặc chỉnh sửa."
+                           TextWrapping="Wrap" TextAlignment="Center" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="13" Margin="0,10,0,0" MaxWidth="260"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
